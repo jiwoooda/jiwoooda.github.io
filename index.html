@@ -63,7 +63,7 @@ nav .wrap{height:100%;display:flex;align-items:center;gap:24px}
 .stat span{display:block;font-size:13.5px;color:var(--muted);margin-top:4px}
 .stat.span2{grid-column:span 2}.stat.full{grid-column:1/-1}
 .stat.wide b{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.55}
-.pai{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:0}
+.pai{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin:0}
 .pai div{border-top:1px solid var(--line);padding-top:16px}
 .pai dt{font-size:12px;font-weight:700;letter-spacing:.1em;color:#9aa0a8;margin-bottom:8px}
 .pai dd{margin:0;font-size:15px;line-height:1.75;color:#3d434c}
@@ -106,16 +106,15 @@ nav .wrap{height:100%;display:flex;align-items:center;gap:24px}
 <div class="projects">
 
 <article class="project featured">
-<div class="p-head"><div><span class="feat-badge">대표 프로젝트</span><h3 class="p-title">딸랑구<small>Ddalangoo</small></h3><p class="p-sub">고령층 음성 멀티에이전트 쇼핑 어시스턴트<span class="date">2026.03 ~ 현재</span></p><p class="p-role">에이전트 시스템 리드 · 4인 팀</p></div></div>
+<div class="p-head"><div><span class="feat-badge">대표 프로젝트</span> <span class="feat-badge">2026 SW MVP 경진대회 우수상</span><h3 class="p-title">딸랑구<small>Ddalangoo</small></h3><p class="p-sub">고령층 음성 멀티에이전트 쇼핑 어시스턴트<span class="date">2026.03 ~ 현재</span></p><p class="p-role">에이전트 시스템 리드 · 4인 팀</p></div></div>
 <div class="stats">
 <div class="stat"><b><i>83.3% →</i> 100%</b><span>Intent·Slot Routing 회귀 평가</span></div>
-<div class="stat"><b><i>3/16 →</i> 7/16</b><span>E2E 목표 달성 시나리오 (1차 → 재평가)</span></div>
-<div class="stat"><b><i>7/16 →</i> 1/16</b><span>E2E 중도 이탈 (1차 → 재평가)</span></div>
+<div class="stat"><b><i>3/16 →</i> 7/16</b><span>16개 고령 페르소나 시나리오 중 목표 달성</span></div>
+<div class="stat"><b><i>7/16 →</i> 1/16</b><span>16개 시나리오 중 중도 이탈</span></div>
 </div>
 <dl class="pai">
-<div><dt>PROBLEM</dt><dd>개발자 중심 테스트의 한계로 고령층 구어체 발화에서 예외·이탈이 발생하고, 단발성 예외 코드 추가로는 입력이 바뀌면 같은 실패가 재발함</dd></div>
-<div><dt>ACTION</dt><dd>mphora.ai 협력 4-페르소나 E2E 평가로 7가지 실패 패턴 추출 → 실행 파이프라인(LLM · Router · State · Tool) 전체 추적 후 <strong>7가지 Recovery/Fallback 아키텍처 재설계</strong> &amp; 회귀 테스트 구축</dd></div>
-<div class="why"><dt>WHY</dt><dd>개별 예외 코드는 입력이 바뀌면 재발하므로, 실행 파이프라인을 추적해 공통 원인을 파악하고 원인별 복구 경로를 아키텍처 수준에서 분리해야 시스템 신뢰성을 확보할 수 있기 때문</dd></div>
+<div><dt>PROBLEM</dt><dd>개발자가 만든 테스트는 통과해도 실제 고령층의 말투에서는 대화가 끊기고 이탈이 생겼고, 예외 코드를 하나씩 추가해도 입력이 바뀌면 같은 실패가 반복됨</dd></div>
+<div><dt>ACTION</dt><dd>Mphora.ai와 고령 페르소나 E2E 평가로 7가지 실패 패턴 추출 → 실행 파이프라인(LLM · Router · State · Tool)을 추적해 원인을 찾고, <strong>실패 원인별로 복구 경로를 나눈 Recovery/Fallback 구조로 재설계</strong> &amp; 회귀 테스트 구축</dd></div>
 </dl>
 <div class="feat-foot">
 <div class="flow"><span>Architecture</span><i>→</i><span>Model Selection</span><i>→</i><span>Component Eval</span><i>→</i><span>Transaction Safety</span><i>→</i><span>Recovery</span><i>→</i><span>Observability</span><i>→</i><span>E2E Eval</span></div>
@@ -130,52 +129,48 @@ nav .wrap{height:100%;display:flex;align-items:center;gap:24px}
 </div>
 </article>
 
-<article class="project">
-<div class="p-head"><div><span class="p-num">PROJECT 03</span><h3 class="p-title">발맞춤<small>FollowAlong</small></h3><p class="p-sub">Hands-free 실시간 음성 요리 가이드<span class="date">2026.09</span></p><p class="p-role">에이전트·음성 인터랙션 설계 · 2인 팀</p></div><a class="p-link" href="https://balmatchum-web.vercel.app/" target="_blank">서비스 체험하기 ↗</a></div>
-<div class="stats">
-<div class="stat wide full"><b>불완전한 음성 입력에서도 조리 상태 오작동 없이, 원문 재확인 없는 실시간 Hands-free 흐름 유지</b></div>
-</div>
-<dl class="pai">
-<div><dt>PROBLEM</dt><dd>Hands-free VAD 특성상 끊기고 모호한 음성 입력이 들어오는데, 매 발화를 따로 해석하면 직전 맥락을 잃고 엉뚱한 조리 단계로 오인식될 위험이 있음</dd></div>
-<div><dt>ACTION</dt><dd>직전 조리 지시를 해석 기준으로 고정(VAD 그라운딩)하고, <strong>[상태 유지 1차 재질문 → 2회 연속 실패 시 고정 Fallback]</strong>의 결정론적 2단계 Recovery 구조 설계</dd></div>
-<div class="why"><dt>WHY</dt><dd>불완전한 입력을 매번 새로 해석하면 맥락이 끊겨 엉뚱한 단계로 튀므로, 직전 지시로 맥락을 고정하고 상태를 보존한 채 단계별로 복구해야 안정성을 유지할 수 있기 때문</dd></div>
-</dl>
-</article>
 
 <article class="project">
-<div class="p-head"><div><span class="p-num">PROJECT 04</span><h3 class="p-title">비디오 SDS 기반 제로샷 SVG 애니메이션 연구</h3><p class="p-sub p-role">학부연구생 · 단독 연구<span class="date">2026.01 ~ 2026.06</span></p></div><a class="p-link" href="docs/svg_sds_research_note.pdf" target="_blank">연구노트 PDF ↗</a></div>
+<div class="p-head"><div><span class="p-num">PROJECT 03</span><h3 class="p-title">비디오 SDS 기반 제로샷 SVG 애니메이션 연구</h3><p class="p-sub p-role">학부연구생 · 단독 연구<span class="date">2026.01 ~ 2026.06</span></p></div><a class="p-link" href="docs/svg_sds_research_note.pdf" target="_blank">연구노트 PDF ↗</a></div>
 <div class="stats">
 <div class="stat wide full"><b>표현 방식·렌더러가 아닌, SDS의 방향 신호가 실패의 핵심 원인임을 규명</b><span>문제를 공 1개·이동 변수 1개로 축소해 원인 후보를 하나씩 배제</span></div>
 </div>
 <dl class="pai">
 <div><dt>PROBLEM</dt><dd>비디오 생성 모델의 움직임 지식을 SVG로 옮기려 했지만, 프롬프트대로 움직이지 않고 의미 없는 크기 변화만 반복됨</dd></div>
 <div><dt>ACTION</dt><dd>공 1개·이동 변수 1개로 <strong>문제 축소</strong> → 같은 렌더링 경로의 지도학습은 정상 수렴함을 확인해 표현·렌더러를 단독 원인에서 배제 → gradient 추적으로 SDS 업데이트 방향이 매 반복 거의 반반으로 흔들림을 확인</dd></div>
-<div class="why"><dt>WHY</dt><dd>표현을 계속 키우기보다 원인을 하나씩 배제해야 무엇을 고칠지 알 수 있기 때문 — 후속 연구는 noise·guidance 방식 비교로 이어짐</dd></div>
 </dl>
 </article>
 
 <article class="project">
-<div class="p-head"><div><span class="p-num">PROJECT 05</span><h3 class="p-title">CUBE</h3><p class="p-sub">VLM 기반 PDF 표 추출 &amp; 시험 문제 자동 생성<span class="date">2025.09 ~ 2025.12</span></p><p class="p-role">VLM 파이프라인 설계 · 4인 팀</p></div><a class="p-link" href="docs/table_pipeline.pdf" target="_blank">발표 자료 ↗</a></div>
+<div class="p-head"><div><span class="p-num">PROJECT 04</span><h3 class="p-title">CUBE</h3><p class="p-sub">VLM 기반 PDF 표 추출 &amp; 시험 문제 자동 생성<span class="date">2025.09 ~ 2025.12</span></p><p class="p-role">VLM 파이프라인 설계 · 4인 팀</p></div><a class="p-link" href="docs/table_pipeline.pdf" target="_blank">발표 자료 ↗</a></div>
 <div class="stats">
 <div class="stat"><b>1위</b><span>DACOS 컨퍼런스</span></div>
-<div class="stat wide span2"><b>다양한 스타일과 형식의 PDF 표를 완벽 구조화하고 자동 출제 파이프라인 완결</b></div>
+<div class="stat wide span2"><b>형식이 제각각인 PDF 표를 구조화하고, 근거를 검증하며 문제를 자동 출제</b></div>
 </div>
 <dl class="pai">
 <div><dt>PROBLEM</dt><dd>PDF 내 표가 벡터, 스캔 이미지, Figure 등 형식이 제각각이라 기존 OCR/레이아웃 파싱 시 스타일 변화마다 예외 처리가 폭증하고, 50장이 넘는 대용량 문서 입력 시 LLM 환각 발생</dd></div>
 <div><dt>ACTION</dt><dd>GPT-4o VLM 기반 <strong>2단계 표 탐지·JSON 구조화</strong> + 4단계 파이프라인(Parsing · Planning · Generation · Verification) 및 Evidence Chunk 출제 근거 검증 구현</dd></div>
-<div class="why"><dt>WHY</dt><dd>PDF 내 표는 벡터·이미지·그림 등 파일 내부 형식이 다양해 텍스트/규칙 파싱으로는 한계가 있어 사람처럼 시각적으로 한 번에 인지하는 VLM이 필수적이며, 대용량 PDF는 섹션 및 Evidence Chunk(출제 근거) 단위로 분할·검증해야 환각 없이 정교한 문제를 생성할 수 있기 때문</dd></div>
 </dl>
 </article>
 
 <article class="project">
-<div class="p-head"><div><span class="p-num">PROJECT 06</span><h3 class="p-title">한국어 AI 생성 텍스트 탐지<small>DACON</small></h3><p class="p-sub">AI가 쓴 한국어 글을 가려내는 탐지 모델<span class="date">2025.07 ~ 2025.08</span></p><p class="p-role">데이터·앙상블 설계 · 5인 팀</p></div><a class="p-link" href="https://github.com/pokssakk/Detect_AI_Generated_Text" target="_blank">GitHub ↗</a></div>
+<div class="p-head"><div><span class="p-num">PROJECT 05</span><h3 class="p-title">한국어 AI 생성 텍스트 탐지<small>DACON</small></h3><p class="p-sub">AI가 쓴 한국어 글을 가려내는 탐지 모델<span class="date">2025.07 ~ 2025.08</span></p><p class="p-role">데이터·앙상블 설계 · 5인 팀</p></div><a class="p-link" href="https://github.com/pokssakk/Detect_AI_Generated_Text" target="_blank">GitHub ↗</a></div>
 <div class="stats">
 <div class="stat"><b>0.889</b><span>ROC-AUC (최종 제출)</span></div>
 </div>
 <dl class="pai">
-<div><dt>PROBLEM</dt><dd>제공 데이터의 라벨링 경계가 모호하고, 단순 생성 시 문맥이 어긋나 데이터 품질이 떨어짐</dd></div>
+<div><dt>PROBLEM</dt><dd>학습용 AI 생성 글이 부족하고, 단순 생성하면 문맥이 어색해 실제 AI 글과 달라짐</dd></div>
 <div><dt>ACTION</dt><dd>Kanana 기반 Infill(문맥 삽입) 프롬프팅으로 고품질 학습 데이터 생성 + 팀원들의 다각도 라벨링 결과를 <strong>랭킹 앙상블(Ranking Ensemble)</strong>로 결합</dd></div>
-<div class="why"><dt>WHY</dt><dd>단순 프롬프트 생성은 문맥이 어색해지므로 앞뒤 문맥을 활용하는 Infill 방식이어야 자연스러운 LLM 특성 데이터를 합성할 수 있고, 랭킹 앙상블이 문체 변형에 대한 일반화 성능을 높이기 때문</dd></div>
+</dl>
+</article>
+<article class="project">
+<div class="p-head"><div><span class="p-num">PROJECT 06</span><h3 class="p-title">발맞춤<small>FollowAlong</small></h3><p class="p-sub">Hands-free 실시간 음성 요리 가이드<span class="date">2026.09</span></p><p class="p-role">에이전트·음성 인터랙션 설계 · 2인 팀</p></div><a class="p-link" href="https://balmatchum-web.vercel.app/" target="_blank">서비스 체험하기 ↗</a></div>
+<div class="stats">
+<div class="stat wide full"><b>끊기고 불완전한 음성에도 조리 단계를 잃지 않는 Hands-free 요리 가이드</b></div>
+</div>
+<dl class="pai">
+<div><dt>PROBLEM</dt><dd>말이 끝난 시점을 침묵으로 자동 감지(VAD)해 받다 보니 발화가 중간에 끊기거나 모호하게 들어오고, 매 발화를 따로 해석하면 직전 맥락을 잃고 엉뚱한 조리 단계로 넘어갈 위험이 있음</dd></div>
+<div><dt>ACTION</dt><dd>직전 조리 지시를 해석 기준으로 고정하고, <strong>[상태 유지 1차 재질문 → 2회 연속 실패 시 고정 Fallback]</strong>의 결정론적 2단계 Recovery 구조 설계</dd></div>
 </dl>
 </article>
 
@@ -184,7 +179,7 @@ nav .wrap{height:100%;display:flex;align-items:center;gap:24px}
 <section class="section" id="experience"><div class="wrap">
 <div class="kicker">BACKGROUND</div><h2>경력 · 학력 · 수상</h2>
 <div class="timeline">
-<div class="time">2026.08 ~ 2026.10</div><div class="role"><h3>Mphora.ai · 앰배서더</h3><p>AI 쇼핑 에이전트에 페르소나 기반 VIVID 평가를 적용하고, 멀티턴 사용자 행동과 실패 원인을 분석해 제품 피드백 제공</p></div>
+<div class="time">2026.08 ~ 2026.10</div><div class="role"><h3>Mphora.ai · 앰배서더</h3><p>AI 쇼핑 에이전트에 페르소나 기반 VIVID(가상 사용자 시뮬레이션) 평가를 적용하고, 멀티턴 사용자 행동과 실패 원인을 분석해 제품 피드백 제공</p></div>
 <div class="time">2025.07 ~ 2026.06</div><div class="role"><h3>AI Vision Lab · 학부연구생</h3><p>VLM 기반 절차 오류 탐지 연구(공동 1저자 논문 심사 중), 비디오 SDS 기반 SVG 애니메이션 탐색 연구(단독)</p></div>
 <div class="time">2023.03 ~ 2027.02</div><div class="role"><h3>숙명여자대학교 · 소프트웨어학부</h3><p>전체 GPA 4.07 / 4.3 · 전공 GPA 4.13 / 4.3 · 2027년 2월 졸업 예정</p></div>
 </div>
