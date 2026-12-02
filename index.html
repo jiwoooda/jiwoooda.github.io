@@ -145,13 +145,12 @@ nav .wrap{height:100%;display:flex;align-items:center;gap:24px}
 <article class="project">
 <div class="p-head"><div><span class="p-num">PROJECT 04</span><h3 class="p-title">비디오 SDS 기반 제로샷 SVG 애니메이션 연구</h3><p class="p-sub p-role">학부연구생 · 단독 연구<span class="date">2026.01 ~ 2026.06</span></p></div><a class="p-link" href="docs/svg_sds_research_note.pdf" target="_blank">연구노트 PDF ↗</a></div>
 <div class="stats">
-<div class="stat"><b>SNR 0.026</b><span>SDS Local Guidance 방향 신뢰도</span></div>
-<div class="stat wide span2"><b>방향 신뢰도 한계를 정량 입증하고, 원인을 구조적으로 분리</b></div>
+<div class="stat wide full"><b>표현 방식·렌더러가 아닌, SDS의 방향 신호가 실패의 핵심 원인임을 규명</b><span>문제를 공 1개·이동 변수 1개로 축소해 원인 후보를 하나씩 배제</span></div>
 </div>
 <dl class="pai">
-<div><dt>PROBLEM</dt><dd>Frame-wise SVG 최적화 시 모션이 끊기고 의미 없는 크기 변화 진동이 발생함</dd></div>
-<div><dt>ACTION</dt><dd>단일 공 선형 이동으로 <strong>문제 축소(Reduction)</strong> → Gradient Tracing 및 Directional SNR 정량 측정</dd></div>
-<div class="why"><dt>WHY</dt><dd>복잡한 표현 구조에서는 변수가 너무 많으므로, 문제를 최소 단위(공 1개, 파라미터 1개)로 줄여야 렌더링 경로 문제와 SDS guidance의 방향 신뢰도 문제를 분리해 진단할 수 있기 때문</dd></div>
+<div><dt>PROBLEM</dt><dd>비디오 생성 모델의 움직임 지식을 SVG로 옮기려 했지만, 프롬프트대로 움직이지 않고 의미 없는 크기 변화만 반복됨</dd></div>
+<div><dt>ACTION</dt><dd>공 1개·이동 변수 1개로 <strong>문제 축소</strong> → 같은 렌더링 경로의 지도학습은 정상 수렴함을 확인해 표현·렌더러를 단독 원인에서 배제 → gradient 추적으로 SDS 업데이트 방향이 매 반복 거의 반반으로 흔들림을 확인</dd></div>
+<div class="why"><dt>WHY</dt><dd>표현을 계속 키우기보다 원인을 하나씩 배제해야 무엇을 고칠지 알 수 있기 때문 — 후속 연구는 noise·guidance 방식 비교로 이어짐</dd></div>
 </dl>
 </article>
 
